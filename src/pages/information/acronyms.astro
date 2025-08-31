@@ -1,12 +1,12 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { SITE_TITLE } from '../../consts';
+import PageLayout from '../../layouts/PageLayout.astro';
 
-const title = 'Medical Acronyms';
-const description = 'A reference guide for common medical acronyms and abbreviations used in healthcare.';
+const metadata = {
+  title: 'Medical Acronyms',
+  description: 'A reference guide for common medical acronyms and abbreviations used in healthcare.'
+};
 ---
-
-<Layout title={title} description={description}>
+<PageLayout metadata={metadata}>
   <div class="max-w-4xl mx-auto px-4 py-8">
     <h1 class="text-3xl font-bold mb-6">Medical Acronyms</h1>
     <p class="mb-8 text-lg text-gray-700">
@@ -90,4 +90,4 @@ const description = 'A reference guide for common medical acronyms and abbreviat
       </div>
     </div>
   </div>
-</Layout>
+</PageLayout>
