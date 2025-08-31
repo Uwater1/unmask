@@ -1,0 +1,78 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Get all info pages that are not drafts
+const allPages = (await getCollection('info')).filter(page => !page.data.draft);
+
+// Filter for mental health resources
+const mentalHealthPages = allPages.filter(page => page.id.startsWith('mental-health/'));
+
+const metadata = {
+  title: 'Mental Health Resources',
+  description: 'Support and resources for mental health and emotional well-being for patients and caregivers.'
+};
+---
+
+<PageLayout metadata={metadata}>
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Mental Health Resources</h1>
+    
+    <section class="mb-12">
+      <p class="text-lg text-gray-700 mb-8">
+        Taking care of your mental health is just as important as physical health. 
+        Here you'll find resources to support your emotional well-being during your healthcare journey.
+      </p>
+
+      <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8">
+        <h2 class="text-2xl font-semibold text-blue-800 mb-2">Immediate Help</h2>
+        <p class="mb-4">If you're in crisis or experiencing emotional distress, help is available 24/7:</p>
+        <ul class="space-y-2 pl-5 list-disc">
+          <li>Suicide & Crisis Lifeline: Call or text <strong>988</strong></li>
+          <li>Crisis Text Line: Text <strong>HOME</strong> to 741741</li>
+          <li>Veterans Crisis Line: Dial <strong>988</strong> then press 1</li>
+        </ul>
+      </div>
+
+      {mentalHealthPages.length > 0 ? (
+        <div class="grid md:grid-cols-2 gap-6">
+          {mentalHealthPages.map(page => (
+            <a 
+              href={`/info/${page.slug}`}
+              class="block p-6 bg-white rounded-lg border border-gray-200 hover:border-blue-500 hover:shadow-lg transition-shadow"
+            >
+              <h3 class="text-xl font-semibold mb-2">{page.data.title}</h3>
+              {page.data.excerpt && (
+                <p class="text-gray-600">{page.data.excerpt}</p>
+              )}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+          <p class="text-yellow-700">
+            No mental health resources found. Please check back later or contact support for assistance.
+          </p>
+        </div>
+      )}
+    </section>
+
+    <section class="bg-white rounded-lg shadow-md p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-primary-600">Self-Care Tips</h2>
+      <div class="space-y-4">
+        <div class="border-b border-gray-200 pb-4">
+          <h3 class="font-medium text-lg">Practice Mindfulness</h3>
+          <p class="text-gray-600">Take 5-10 minutes daily to focus on your breathing and be present in the moment.</p>
+        </div>
+        <div class="border-b border-gray-200 pb-4">
+          <h3 class="font-medium text-lg">Stay Connected</h3>
+          <p class="text-gray-600">Reach out to friends, family, or support groups who understand what you're going through.</p>
+        </div>
+        <div class="border-b border-gray-200 pb-4">
+          <h3 class="font-medium text-lg">Set Realistic Goals</h3>
+          <p class="text-gray-600">Break tasks into smaller, manageable steps and celebrate small achievements.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</PageLayout>

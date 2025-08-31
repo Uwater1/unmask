@@ -41,26 +41,51 @@ export const headerData = {
       href: getPermalink('/stories'),
     },
     {
-      text: 'Knowledge Base',
+      text: 'Patient & Caregiver Hub',
       items: [
         {
-          text: 'Patient & Caregiver Hub',
+          text: 'Knowledge in plain language',
           href: getPermalink('/information/patients-caregiver-hub'),
         },
         {
-          text: 'Professional Knowledge',
-          href: getPermalink('/information/professional'),
+          text: 'Medical terms',
+          href: getPermalink('/information/medical-terms'),
         },
+        {
+          text: 'Acronyms',
+          href: getPermalink('/information/acronyms'),
+        },
+        {
+          text: 'Mental Resources',
+          href: getPermalink('/information/mental-resources'),
+        }
       ],
     },
     {
-      text: 'Partner',
-      href: getPermalink('/partners-sponsors'),
+      text: 'For Professional',
+      href: getPermalink('/information/professional'),
     },
     {
-      text: 'Maps & Advocacy',
+      text: 'Maps',
       href: getPermalink('/maps'),
     },
+    {
+      text: 'Advocacy',
+      items: [
+        {
+          text: 'Legislation Tracker',
+          href: getPermalink('/legislation-tracker'),
+        },
+        {
+          text: 'Advocacy Resources',
+          href: getPermalink('/advocacy-resources'),
+        },
+        {
+          text: 'Success Stories',
+          href: getPermalink('/success-stories'),
+        },
+      ],
+    }
   ],
   actions: [{ text: 'Donate', href: getPermalink('/donate') }],
 };

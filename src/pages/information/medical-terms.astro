@@ -1,0 +1,58 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+
+const metadata = {
+    title: 'Medical Terms',
+    description: 'A comprehensive list of medical terms and their definitions to help you better understand healthcare terminology.'
+};
+---
+<PageLayout metadata={metadata}>
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6">Medical Terms Glossary</h1>
+    <p class="mb-8 text-lg text-gray-700">
+      Understanding medical terminology can help you better communicate with healthcare providers and understand your health. 
+      Below is a list of common medical terms and their definitions.
+    </p>
+
+    <div class="space-y-8">
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-primary-600">A-C</h2>
+        <dl class="space-y-4">
+          <div class="border-b border-gray-200 pb-4">
+            <dt class="font-medium text-lg">Acute</dt>
+            <dd class="mt-1 text-gray-600">A condition that comes on suddenly and may be severe but lasts a relatively short time.</dd>
+          </div>
+          <div class="border-b border-gray-200 pb-4">
+            <dt class="font-medium text-lg">Benign</dt>
+            <dd class="mt-1 text-gray-600">Not cancerous; does not invade nearby tissue or spread to other parts of the body.</dd>
+          </div>
+          <div class="border-b border-gray-200 pb-4">
+            <dt class="font-medium text-lg">Chronic</dt>
+            <dd class="mt-1 text-gray-600">A long-lasting condition that can be controlled but not cured.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-primary-600">D-F</h2>
+        <dl class="space-y-4">
+          <div class="border-b border-gray-200 pb-4">
+            <dt class="font-medium text-lg">Diagnosis</dt>
+            <dd class="mt-1 text-gray-600">The identification of a disease or condition by its signs, symptoms, and test results.</dd>
+          </div>
+          <div class="border-b border-gray-200 pb-4">
+            <dt class="font-medium text-lg">Etiology</dt>
+            <dd class="mt-1 text-gray-600">The cause or origin of a disease or disorder.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-blue-50 p-4 rounded-lg">
+      <h3 class="font-medium text-lg text-blue-800 mb-2">Remember</h3>
+      <p class="text-blue-700">
+        If you encounter a medical term you don't understand, don't hesitate to ask your healthcare provider for clarification.
+      </p>
+    </div>
+  </div>
+</PageLayout>
