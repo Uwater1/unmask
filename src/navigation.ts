@@ -74,15 +74,15 @@ export const headerData = {
       items: [
         {
           text: 'Legislation Tracker',
-          href: getPermalink('/legislation-tracker'),
+          href: getPermalink('/advocacy/legislation-tracker'),
         },
         {
           text: 'Advocacy Resources',
-          href: getPermalink('/advocacy-resources'),
+          href: getPermalink('/advocacy/advocacy-resources'),
         },
         {
           text: 'Success Stories',
-          href: getPermalink('/success-stories'),
+          href: getPermalink('/advocacy/success-stories'),
         },
       ],
     }

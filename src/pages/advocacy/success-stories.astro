@@ -1,0 +1,85 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+
+const metadata = {
+  title: 'Success Stories',
+  description: 'Inspiring stories of advocacy and change in radon safety and lung cancer prevention.'
+};
+// Get all info pages that are not drafts
+const allPages = (await getCollection('info')).filter(page => !page.data.draft);
+
+// Filter for advocacy resources
+const successStories = allPages.filter(page => page.id.startsWith('advocacy/'));
+
+---
+
+<PageLayout metadata={metadata}>
+  <div class="max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4">Success Stories</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Real people making a real difference in the fight against lung cancer.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+      {successStories.map(story => {
+        const { data, slug } = story;
+        return (
+          <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="h-48 bg-gray-200 relative">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-6 text-white">
+                {data.tags && data.tags.length > 0 && (
+                  <span class="inline-block bg-primary-600 text-white text-xs px-3 py-1 rounded-full mb-2">
+                    {data.tags[0]}
+                  </span>
+                )}
+                <h2 class="text-2xl font-bold">{data.title}</h2>
+              </div>
+            </div>
+            <div class="p-6">
+              {data.excerpt && <p class="text-gray-600 mb-4">{data.excerpt}</p>}
+              <div class="flex items-center justify-between text-sm text-gray-500">
+                {data.author && <span>{data.author}</span>}
+                {data.publishDate && (
+                  <span>{new Date(data.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                )}
+              </div>
+              <a href={`/info/${slug}`} class="mt-4 inline-block text-blue-600 font-medium hover:underline">
+                Read Full Story →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <section class="bg-gray-50 rounded-lg p-8 text-center mb-12">
+      <h2 class="text-2xl font-semibold mb-4">Share Your Story</h2>
+      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+        Your experience could inspire others to take action. Share how you've made a difference in your community.
+        Contact us to share your story.
+      </p>
+    </section>
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h2 class="text-2xl font-semibold mb-6 text-primary-600">Advocacy Impact</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">0</div>
+          <p class="text-gray-600">Policies Changed</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">0</div>
+          <p class="text-gray-600">Lives Impacted</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">0</div>
+          <p class="text-gray-600">States with Active Campaigns</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</PageLayout>
